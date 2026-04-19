@@ -1,0 +1,41 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+AddRelTag(uc1, $textColor="#541A96", $lineColor="#541A96")
+AddRelTag(uc2, $textColor="#2749F5", $lineColor="#2749F5")
+AddRelTag(uc3, $textColor="#D62776", $lineColor="#D62776")
+
+Person(user, "Клиент")
+Person(operator, "Операторы колл-центра")
+Person(backOffice, "Менеджеры бэк-офиса")
+Person(bankBranch, "Сотрудники отделения банка")
+System(netBank, "Интернет-банк")
+System(site, "Сайт")
+System(abs, "АБС")
+System(callSystem, "Система колл-центра")
+System_Ext(telecom, "Система телеком-оператора")
+
+Rel(user, site, "Заполнение заявки на депозит", "новые клиенты", $tags=uc1)
+Rel(operator, site, "Проверка заявки на депозит", "новые клиенты", $tags=uc1)
+Rel(operator, user, "Звонок клиенту по заявке на депозит", "новые клиенты", $tags=uc1)
+Rel(user, bankBranch, "Личная проверка документов", "новые клиенты", $tags=uc1)
+Rel(bankBranch, telecom, "Одобрение банком заявки на депозит через СМС", "новые клиенты", $tags=uc1)
+
+Rel(user, netBank, "Просмотр доступных депозитов и подача заявки на депозит", "клиенты банка", $tags=uc2)
+Rel(netBank, telecom, "Подтверждение заявки через СМС", "клиенты банка", $tags=uc2)
+Rel(netBank, backOffice, "Отправка заявки в бэк-офис", "клиенты банка", $tags=uc2)
+Rel(backOffice, abs, "Работа с заявкой на депозит", "клиенты банка", $tags=uc2)
+Rel(abs, telecom, "Подтверждение размера ставки и открытия депозита через СМС", "клиенты банка", $tags=uc2)
+
+Rel(user, callSystem, "Уточнение деталей для открытия депозита", $tags=uc3)
+Rel(callSystem, operator, "Поиск свободного оператора", $tags=uc3)
+Rel(operator, abs, "Обращение клиента по открытию депозита", $tags=uc3)
+Rel(backOffice, abs, "Обработка заявки из колл-центра", $tags=uc3)
+Rel(abs, telecom, "СМС-оповещение о ставке по депозиту", $tags=uc3)
+
+Rel(telecom, user, "Отправка СМС")
+
+SHOW_LEGEND()
+@enduml
