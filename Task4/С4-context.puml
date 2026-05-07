@@ -1,0 +1,25 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+AddRelTag(uc1, $textColor="#541A96", $lineColor="#541A96")
+
+Person(user, "Клиент")
+Person(operator, "Операторы колл-центра")
+Person(backOffice, "Менеджеры бэк-офиса")
+System(abs, "АБС")
+System(callSystem, "Система колл-центра")
+System_Ext(extCallSystem, "Система партнерского колл-центра")
+
+Rel(user, callSystem, "Уточнение ставки по депозиту", $tags=uc1)
+Rel(callSystem, operator, "Поиск свободного оператора", $tags=uc1)
+Rel(operator, callSystem, "Уточнение ставки по депозиту", $tags=uc1)
+Rel(callSystem, abs, "Уточнение ставки по депозиту", $tags=uc1)
+Rel(backOffice, abs, "Обработка/Передача информации по ставке по депозиту", $tags=uc1)
+
+Rel_U(callSystem, extCallSystem, "Подключение партнерского колл-центра в случае перегруза", $tags=uc1)
+Rel(extCallSystem, abs, "Уточнение ставки по депозиту")
+
+SHOW_LEGEND()
+@enduml

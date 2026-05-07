@@ -39,9 +39,9 @@
 
 ### <a name="_qmphm5d6rvi3"></a>**Решение**
 
-[C4-context](context.puml)
+[C4-context](С4-context.puml)
 
-[C4-container](ADR.C4-container.png)
+[C4-container](C4-container.png)
 
 При построении диаграмм, руководствовался описанием текущей системы приложений банка, основными use-кейсами, а также учитывал нефункциональные требования к приложениям.
 
