@@ -6,6 +6,7 @@ LAYOUT_WITH_LEGEND()
 AddRelTag(uc1, $textColor="#541A96", $lineColor="#541A96")
 AddRelTag(uc2, $textColor="#2749F5", $lineColor="#2749F5")
 AddRelTag(uc3, $textColor="#D62776", $lineColor="#D62776")
+AddRelTag(uc4, $textColor="#099E62", $lineColor="#099E62")
 
 Person(user, "Клиент")
 Person(operator, "Операторы колл-центра")
@@ -34,6 +35,11 @@ Rel(callSystem, operator, "Поиск свободного оператора", 
 Rel(operator, abs, "Обращение клиента по открытию депозита", $tags=uc3)
 Rel(backOffice, abs, "Обработка заявки из колл-центра", $tags=uc3)
 Rel(abs, telecom, "СМС-оповещение о ставке по депозиту", $tags=uc3)
+
+Rel(user, site, "Просмотр информации по депозитам", $tags=uc4)
+Rel(user, netBank, "Просмотр информации по депозитам", $tags=uc4)
+Rel(site, abs, "Получение информации по депозитам / Заявка на депозит", $tags=uc4)
+Rel(netBank, abs, "Получение информации по депозитам / Заявка на депозит", $tags=uc4)
 
 Rel(telecom, user, "Отправка СМС")
 

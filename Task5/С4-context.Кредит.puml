@@ -4,6 +4,7 @@
 LAYOUT_WITH_LEGEND()
 
 AddRelTag(uc1, $textColor="#541A96", $lineColor="#541A96")
+AddRelTag(uc2, $textColor="#099E62", $lineColor="#099E62")
 
 Person(user, "Клиент")
 Person(backOffice, "Менеджеры бэк-офиса")
@@ -12,6 +13,8 @@ System(abs, "АБС")
 System(conv, "Кредитный конвейер")
 System(scoring, "Кредитный скоринг")
 System(history, "Бюро кредитных историй")
+System(netBank, "Интернет-банк")
+System(site, "Сайт")
 
 Rel(user, bankBranch, "Заявка на кредит", $tags=uc1)
 Rel(bankBranch, abs, "Оформление заявки", $tags=uc1)
@@ -20,6 +23,11 @@ Rel(backOffice, conv, "Обработка заявки", $tags=uc1)
 Rel(backOffice, scoring, "Изучение кредитных историй клиента", $tags=uc1)
 Rel(scoring, history, "Получение кредитных данных по клиенту", $tags=uc1)
 Rel(backOffice, abs, "Одобрение кредита / отказ по кредиту", $tags=uc1)
+
+Rel(user, site, "Просмотр информации по кредитам", $tags=uc2)
+Rel(user, netBank, "Просмотр информации по кредитам", $tags=uc2)
+Rel(site, abs, "Получение данных по кредиту / Заявка на кредит", $tags=uc2)
+Rel(netBank, abs, "Получение данных по кредиту / Заявка на креди", $tags=uc2)
 
 SHOW_LEGEND()
 @enduml
